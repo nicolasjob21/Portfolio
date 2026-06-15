@@ -1,15 +1,13 @@
 import { motion } from 'framer-motion';
 import { FiExternalLink, FiGithub, FiArrowRight } from 'react-icons/fi';
 
-const SCREENSHOT = (url) =>
-  `https://image.thum.io/get/width/800/crop/500/noanimate/${url}`;
 
 const PROJECTS = [
   {
     title: 'BT Inventory',
     desc: 'A full-featured inventory management system with role-based access control, stock tracking, and real-time updates. Built with Django and deployed on Render.',
     tags: ['Django', 'Python', 'PostgreSQL', 'Bootstrap 5', 'REST API'],
-    image: SCREENSHOT('https://bt-inventory.onrender.com/accounts/login/'),
+    image: '/bt-inventory.png',
     live: 'https://bt-inventory.onrender.com/accounts/login/',
     github: '#',
     featured: true,
@@ -43,7 +41,9 @@ const PROJECTS = [
   },
 ];
 
-function Mockup({ image, lines }) {
+function Mockup({ image, live, lines }) {
+  const isLive = live && live !== '#';
+
   return (
     <div className="project-mockup">
       {/* Browser chrome bar */}
@@ -51,9 +51,63 @@ function Mockup({ image, lines }) {
         <div className="mockup-dot" />
         <div className="mockup-dot" />
         <div className="mockup-dot" />
+        {isLive && (
+          <div style={{
+            marginLeft: 'auto',
+            display: 'flex', alignItems: 'center', gap: 5,
+            fontSize: 9, letterSpacing: '0.8px',
+            color: 'rgba(100,200,120,0.8)',
+          }}>
+            <span style={{
+              width: 5, height: 5, borderRadius: '50%',
+              background: '#4ade80',
+              boxShadow: '0 0 5px rgba(74,222,128,0.9)',
+              display: 'inline-block',
+            }} />
+            LIVE
+          </div>
+        )}
       </div>
 
-      {image ? (
+      {isLive ? (
+        /* Live iframe — scales the real site to fit the mockup area */
+        <div style={{
+          position: 'relative',
+          width: '100%',
+          height: 'calc(100% - 28px)',
+          overflow: 'hidden',
+          background: '#fff',
+        }}>
+          {/* Static screenshot sits underneath as fallback */}
+          {image && (
+            <img
+              src={image}
+              alt="Project screenshot"
+              style={{
+                position: 'absolute', inset: 0,
+                width: '100%', height: '100%',
+                objectFit: 'cover', objectPosition: 'top left',
+              }}
+            />
+          )}
+          {/* Scaled-down iframe renders the live site */}
+          <iframe
+            src={live}
+            title="Live preview"
+            sandbox="allow-scripts allow-same-origin"
+            style={{
+              position: 'absolute',
+              top: 0, left: 0,
+              width: '200%',
+              height: '200%',
+              transform: 'scale(0.5)',
+              transformOrigin: 'top left',
+              border: 'none',
+              pointerEvents: 'none',
+            }}
+          />
+        </div>
+      ) : image ? (
         <img
           src={image}
           alt="Project screenshot"
@@ -167,7 +221,7 @@ function ProjectCard({ project, featured, delay }) {
       style={{ cursor: isLive ? 'pointer' : 'default' }}
       role={isLive ? 'link' : undefined}
     >
-      <Mockup image={project.image} lines={project.mockupLines || 3} />
+      <Mockup image={project.image} live={project.live} lines={project.mockupLines || 3} />
       <div className="project-info">
         <div className="d-flex align-items-start justify-content-between gap-2 mb-2">
           <h3 style={{
