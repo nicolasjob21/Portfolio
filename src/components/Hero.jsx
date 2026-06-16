@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FiArrowRight, FiArrowDown } from 'react-icons/fi';
 
-const ROLES = ['Frontend Developer', 'UI/UX Designer', 'Software Engineer', 'Creative Builder'];
+const ROLES = ['Front-End Developer', 'UI/UX Designer', 'Web Developer', 'Creative Builder'];
 
 function Typewriter({ words }) {
   const [idx, setIdx] = useState(0);
@@ -49,178 +49,48 @@ function GlassPortraitFrame() {
       transition={{ duration: 1.1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
       style={{ position: 'relative', display: 'inline-block' }}
     >
-      {/* Outer halo */}
-      <div style={{
-        position: 'absolute',
-        inset: -36,
-        borderRadius: 68,
-        background: 'rgba(128,128,128,0.03)',
-        backdropFilter: 'blur(60px)',
-        WebkitBackdropFilter: 'blur(60px)',
-        border: '1px solid var(--glass-border)',
-        boxShadow: '0 0 80px rgba(0,0,0,0.04), 0 40px 120px rgba(0,0,0,0.1)',
-      }} />
+      {/* Outer rotating dashed ring */}
+      <motion.div
+        animate={{ rotate: 360 }}
+        transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
+        style={{
+          position: 'absolute',
+          inset: -10,
+          borderRadius: '50%',
+          border: '2px dashed var(--glass-border)',
+        }}
+      />
 
-      {/* Mid glass ring */}
+      {/* Glowing ring */}
       <div style={{
         position: 'absolute',
-        inset: -12,
-        borderRadius: 46,
-        background: 'var(--glass-bg)',
-        backdropFilter: 'var(--glass-blur)',
-        WebkitBackdropFilter: 'var(--glass-blur)',
-        border: '1px solid var(--glass-border)',
-        borderTop: '1px solid var(--glass-border-top)',
-        boxShadow: 'var(--glass-shadow)',
-        overflow: 'hidden',
+        inset: -4,
+        borderRadius: '50%',
+        background: 'linear-gradient(135deg, var(--level-fill-from), var(--level-fill-to))',
+        padding: 3,
       }}>
         <div style={{
-          position: 'absolute', inset: 0,
-          background: 'linear-gradient(155deg, var(--glass-sheen) 0%, transparent 50%)',
+          width: '100%',
+          height: '100%',
+          borderRadius: '50%',
+          background: 'var(--c-bg)',
         }} />
       </div>
 
-      {/* Inner portrait container — CSS class controls width/height/radius */}
-      <div
-        className="portrait-frame-inner"
+      {/* Image */}
+      <img
+        src="/Profile.jpg"
+        alt="Job Nicolas"
         style={{
+          width: 300,
+          height: 300,
+          borderRadius: '50%',
+          objectFit: 'cover',
+          display: 'block',
           position: 'relative',
-          background: 'linear-gradient(165deg, #1c1c1c 0%, #111 100%)',
-          border: '1px solid rgba(255,255,255,0.10)',
-          borderTop: '1px solid rgba(255,255,255,0.20)',
-          overflow: 'hidden',
-          boxShadow: `
-            inset 0 1px 0 rgba(255,255,255,0.12),
-            inset 0 -1px 0 rgba(0,0,0,0.3),
-            0 20px 60px rgba(0,0,0,0.6)
-          `,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: 12,
+          zIndex: 1,
         }}
-      >
-        <div style={{
-          position: 'absolute', top: 0, left: 0, right: 0, height: '45%',
-          background: 'linear-gradient(to bottom, rgba(255,255,255,0.04) 0%, transparent 100%)',
-          pointerEvents: 'none',
-        }} />
-        <div style={{
-          position: 'absolute', top: 0, left: '20%', right: '20%', height: 1,
-          background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent)',
-        }} />
-
-        {/* Portrait placeholder — CSS class controls size */}
-        <div
-          className="portrait-avatar"
-          style={{
-            borderRadius: '50%',
-            background: 'linear-gradient(145deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%)',
-            border: '1px solid rgba(255,255,255,0.12)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            flexShrink: 0,
-          }}
-        >
-          👤
-        </div>
-
-        <div style={{ textAlign: 'center', padding: '0 20px' }}>
-          <div style={{ fontSize: 18, fontWeight: 500, color: 'rgba(255,255,255,0.85)', letterSpacing: -0.3 }}>
-            Your Name
-          </div>
-          <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.3)', marginTop: 4, letterSpacing: '0.5px' }}>
-            Frontend Developer
-          </div>
-        </div>
-      </div>
-
-      {/* Floating status pill */}
-      <motion.div
-        animate={{ y: [0, -8, 0] }}
-        transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-        style={{
-          position: 'absolute',
-          bottom: -22,
-          left: '50%',
-          transform: 'translateX(-50%)',
-          background: 'var(--glass-bg)',
-          backdropFilter: 'blur(30px)',
-          WebkitBackdropFilter: 'blur(30px)',
-          border: '1px solid var(--glass-border)',
-          borderTop: '1px solid var(--glass-border-top)',
-          borderRadius: 9999,
-          padding: '9px 18px',
-          display: 'flex',
-          alignItems: 'center',
-          gap: 8,
-          whiteSpace: 'nowrap',
-          boxShadow: 'var(--glass-shadow)',
-          zIndex: 10,
-        }}
-      >
-        <span style={{
-          width: 7, height: 7, borderRadius: '50%',
-          background: '#4ade80',
-          boxShadow: '0 0 8px rgba(74,222,128,0.6)',
-          flexShrink: 0,
-        }} />
-        <span style={{ fontSize: 11, color: 'var(--c-text-3)', fontWeight: 400, letterSpacing: '0.3px' }}>
-          Open to opportunities
-        </span>
-      </motion.div>
-
-      {/* Sparkle — hidden on tablet/mobile via CSS class */}
-      <motion.div
-        className="portrait-badge-sparkle"
-        animate={{ y: [0, -10, 0], rotate: [8, 10, 8] }}
-        transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-        style={{
-          position: 'absolute',
-          top: -26, right: -26,
-          width: 68, height: 68,
-          borderRadius: 20,
-          background: 'var(--glass-bg)',
-          backdropFilter: 'blur(20px)',
-          WebkitBackdropFilter: 'blur(20px)',
-          border: '1px solid var(--glass-border)',
-          borderTop: '1px solid var(--glass-border-top)',
-          boxShadow: 'var(--glass-shadow)',
-          transform: 'rotate(8deg)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: 22,
-          color: 'var(--c-text-2)',
-        }}
-      >
-        ✦
-      </motion.div>
-
-      {/* Experience badge — hidden on tablet/mobile via CSS class */}
-      <motion.div
-        className="portrait-badge-exp"
-        animate={{ y: [0, -7, 0] }}
-        transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-        style={{
-          position: 'absolute',
-          top: '30%',
-          left: -62,
-          background: 'var(--glass-bg)',
-          backdropFilter: 'blur(25px)',
-          WebkitBackdropFilter: 'blur(25px)',
-          border: '1px solid var(--glass-border)',
-          borderTop: '1px solid var(--glass-border-top)',
-          borderRadius: 14,
-          padding: '10px 14px',
-          boxShadow: 'var(--glass-shadow)',
-          textAlign: 'center',
-          minWidth: 60,
-        }}
-      >
-        <div style={{ fontSize: 20, fontWeight: 200, color: 'var(--c-text)', lineHeight: 1, letterSpacing: -1 }}>3+</div>
-        <div style={{ fontSize: 9, color: 'var(--c-text-4)', marginTop: 3, letterSpacing: '0.5px', lineHeight: 1.3 }}>
-          Years<br />exp.
-        </div>
-      </motion.div>
+      />
     </motion.div>
   );
 }
@@ -263,7 +133,7 @@ export default function Hero() {
               style={{ display: 'flex', flexDirection: 'column', gap: 24 }}
             >
               <motion.div variants={item}>
-                <div className="t-label">Software Engineer &amp; Designer</div>
+                <div className="t-label">Front-End Developer &amp; UI/UX Designer</div>
               </motion.div>
 
               <motion.div variants={item}>
@@ -276,7 +146,7 @@ export default function Hero() {
                   margin: 0,
                 }}>
                   Hi, I'm<br />
-                  <span className="text-gradient">Your Name</span>
+                  <span className="text-gradient">Job Nicolas</span>
                 </h1>
               </motion.div>
 
@@ -286,13 +156,7 @@ export default function Hero() {
                 </span>
               </motion.div>
 
-              <motion.p variants={item} className="t-body" style={{ maxWidth: 500, margin: 0 }}>
-                Crafting pixel-perfect interfaces and seamless user experiences.
-                I bridge the gap between thoughtful design and bulletproof
-                engineering — turning complex ideas into elegant, fast products.
-              </motion.p>
-
-              <motion.div variants={item} style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+<motion.div variants={item} style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
                 <motion.button
                   onClick={() => document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' })}
                   whileHover={{ scale: 1.04 }}

@@ -1,11 +1,15 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FiMail, FiLinkedin, FiGithub, FiSend } from 'react-icons/fi';
+import { FiMail, FiLinkedin, FiGithub, FiSend, FiPhone } from 'react-icons/fi';
+import { FaInstagram } from 'react-icons/fa';
+import { BsPatchCheckFill } from 'react-icons/bs';
 
 const SOCIALS = [
-  { icon: <FiMail size={18} />, label: 'Email', value: 'hello@yourname.com', href: 'mailto:hello@yourname.com' },
-  { icon: <FiLinkedin size={18} />, label: 'LinkedIn', value: 'in/yourname', href: 'https://linkedin.com' },
-  { icon: <FiGithub size={18} />, label: 'GitHub', value: '@yourhandle', href: 'https://github.com' },
+  { icon: <FiMail size={18} />, label: 'Email', value: 'nicolasjob21@gmail.com', href: 'https://mail.google.com/mail/?view=cm&fs=1&to=nicolasjob21@gmail.com' },
+  { icon: <FiGithub size={18} />, label: 'GitHub', value: '@nicolasjob21', href: 'https://github.com/nicolasjob21' },
+  { icon: <FiLinkedin size={18} />, label: 'LinkedIn', value: 'Manuel Job Nicolas', href: 'https://www.linkedin.com/in/manuel-job-nicolas-069b19347/' },
+  { icon: <FaInstagram size={18} />, label: 'Instagram', value: '@nclsjobbb', href: 'https://www.instagram.com/nclsjobbb/' },
+  { icon: <FiPhone size={18} />, label: 'Phone', value: '09453058514', href: 'tel:+639453058514' },
 ];
 
 export default function Contact() {
@@ -94,32 +98,6 @@ export default function Contact() {
                 </motion.a>
               ))}
 
-              {/* Availability badge */}
-              <motion.div
-                className="glass glass-card"
-                style={{ padding: '20px 24px' }}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ delay: 0.35 }}
-              >
-                <div className="d-flex align-items-center gap-3">
-                  <div style={{
-                    width: 8, height: 8, borderRadius: '50%',
-                    background: '#4ade80',
-                    boxShadow: '0 0 10px rgba(74,222,128,0.5)',
-                    flexShrink: 0,
-                  }} />
-                  <div>
-                    <div style={{ fontSize: 12, color: 'var(--c-text-2)', fontWeight: 400 }}>
-                      Currently available
-                    </div>
-                    <div style={{ fontSize: 11, color: 'var(--c-text-4)', marginTop: 2 }}>
-                      Response time &lt; 24 hours
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
             </motion.div>
           </div>
 
@@ -139,7 +117,7 @@ export default function Contact() {
                   animate={{ opacity: 1, scale: 1 }}
                   className="text-center py-5"
                 >
-                  <div style={{ fontSize: 48, marginBottom: 16 }}>🎉</div>
+                  <div style={{ fontSize: 48, marginBottom: 16, color: 'var(--c-text-2)' }}><BsPatchCheckFill /></div>
                   <h3 style={{ fontSize: 22, fontWeight: 300, color: 'var(--c-text)', marginBottom: 8 }}>
                     Message sent!
                   </h3>

@@ -13,27 +13,27 @@ const PROJECTS = [
     featured: true,
   },
   {
-    title: 'SaaS Analytics Dashboard',
-    desc: 'Real-time analytics platform with dynamic charts, exportable data tables, and a widget customization system. Onboarded 500+ users in the first month.',
-    tags: ['React', 'TypeScript', 'Python', 'PostgreSQL', 'REST API'],
+    title: 'E-Commerce Website',
+    desc: 'A fully responsive e-commerce platform with product filtering, cart functionality, and a complete checkout process.',
+    tags: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'],
     image: null,
     live: '#',
     github: '#',
     featured: true,
   },
   {
-    title: 'Design System',
-    desc: 'A comprehensive component library with 80+ accessible components, dark mode, and full Figma integration. Used across 3 production applications.',
-    tags: ['React', 'TypeScript', 'Storybook', 'Figma'],
+    title: 'Task Management App',
+    desc: 'A drag-and-drop task management application with user authentication and real-time updates.',
+    tags: ['JavaScript', 'PHP', 'MySQL', 'CSS'],
     image: null,
     live: '#',
     github: '#',
     featured: false,
   },
   {
-    title: 'Portfolio CMS',
-    desc: 'A headless CMS-backed portfolio platform built for creatives. Features drag-and-drop project management, custom theming, and instant deployment.',
-    tags: ['Next.js', 'Django', 'Tailwind CSS', 'GitHub Actions'],
+    title: 'Weather Dashboard',
+    desc: 'An interactive weather dashboard that displays current conditions and forecasts using a weather API.',
+    tags: ['HTML', 'CSS', 'JavaScript', 'Weather API'],
     image: null,
     live: '#',
     github: '#',
@@ -208,7 +208,7 @@ function ProjectCard({ project, featured, delay }) {
 
   return (
     <motion.div
-      className="glass project-card"
+      className="glass project-card h-100 d-flex flex-column"
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.08 }}
@@ -222,7 +222,7 @@ function ProjectCard({ project, featured, delay }) {
       role={isLive ? 'link' : undefined}
     >
       <Mockup image={project.image} live={project.live} lines={project.mockupLines || 3} />
-      <div className="project-info">
+      <div className="project-info d-flex flex-column flex-grow-1">
         <div className="d-flex align-items-start justify-content-between gap-2 mb-2">
           <h3 style={{
             fontSize: featured ? 19 : 17,
@@ -292,7 +292,7 @@ export default function Projects() {
         {/* Featured */}
         <div className="row g-4 mb-4">
           {PROJECTS.filter(p => p.featured).map((project, i) => (
-            <div key={project.title} className="col-md-6">
+            <div key={project.title} className="col-md-6 d-flex">
               <ProjectCard project={project} featured delay={i * 0.12} />
             </div>
           ))}
@@ -301,7 +301,7 @@ export default function Projects() {
         {/* Additional */}
         <div className="row g-4">
           {PROJECTS.filter(p => !p.featured).map((project, i) => (
-            <div key={project.title} className="col-md-6">
+            <div key={project.title} className="col-md-6 d-flex">
               <ProjectCard project={project} featured={false} delay={i * 0.1} />
             </div>
           ))}

@@ -6,6 +6,7 @@ import { useTheme } from '../context/ThemeContext';
 const LINKS = [
   { label: 'About',      href: '#about' },
   { label: 'Skills',     href: '#skills' },
+  { label: 'Tools',      href: '#tools' },
   { label: 'Projects',   href: '#projects' },
   { label: 'Experience', href: '#experience' },
   { label: 'Contact',    href: '#contact' },
@@ -66,22 +67,8 @@ export default function Navbar() {
             transition: 'background 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease',
           }}
         >
-          {/* Logo */}
-          <motion.button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-            style={{
-              background: 'none', border: 'none', cursor: 'pointer', padding: 0,
-              fontSize: 16, fontWeight: 600, color: 'var(--c-text)', letterSpacing: -0.3,
-              fontFamily: 'inherit',
-            }}
-          >
-            YN<span style={{ color: 'var(--c-text-3)', fontWeight: 300 }}>.</span>
-          </motion.button>
-
           {/* Desktop nav links */}
-          <nav style={{ display: 'flex', alignItems: 'center', gap: 2 }}
+          <nav style={{ display: 'flex', alignItems: 'center', gap: 2, flex: 1, justifyContent: 'center' }}
             className="d-none d-md-flex">
             {LINKS.map((l) => (
               <motion.button
@@ -90,8 +77,8 @@ export default function Navbar() {
                 style={{
                   padding: '8px 16px',
                   borderRadius: 9999,
-                  fontSize: 13,
-                  fontWeight: 400,
+                  fontSize: 15,
+                  fontWeight: 600,
                   color: 'var(--nav-link-color)',
                   cursor: 'pointer',
                   border: 'none',

@@ -1,82 +1,51 @@
 import { motion } from 'framer-motion';
+import { FaPython } from 'react-icons/fa';
 import {
-  FaReact, FaPython, FaGit, FaGithub,
-} from 'react-icons/fa';
-import {
-  SiBootstrap, SiTailwindcss, SiJavascript, SiTypescript,
-  SiDjango, SiPostgresql,
+  SiHtml5, SiCss, SiJavascript, SiPhp, SiSharp,
 } from 'react-icons/si';
 
 const SKILLS = [
   {
-    name: 'React.js',
-    icon: <FaReact size={22} />,
-    color: '#61DAFB',
-    desc: 'Component-driven UIs with hooks, context, and modern patterns',
+    name: 'HTML',
+    icon: <SiHtml5 size={22} />,
+    color: '#E34F26',
+    desc: 'Semantic markup and web structure using the standard for building web pages',
     level: 95,
   },
   {
-    name: 'Bootstrap 5',
-    icon: <SiBootstrap size={22} />,
-    color: '#7952B3',
-    desc: 'Rapid responsive layouts with the Bootstrap design system',
-    level: 90,
-  },
-  {
-    name: 'Tailwind CSS',
-    icon: <SiTailwindcss size={22} />,
-    color: '#06B6D4',
-    desc: 'Utility-first styling for custom, scalable design systems',
+    name: 'CSS',
+    icon: <SiCss size={22} />,
+    color: '#1572B6',
+    desc: 'Styling, layouts, animations, and responsive design for modern web interfaces',
     level: 92,
   },
   {
     name: 'JavaScript',
     icon: <SiJavascript size={22} />,
     color: '#F7DF1E',
-    desc: 'Deep ES2024+ knowledge, async patterns, and performance',
-    level: 93,
+    desc: 'Dynamic interactivity, animations, and real-time updates on web pages',
+    level: 90,
   },
   {
-    name: 'TypeScript',
-    icon: <SiTypescript size={22} />,
-    color: '#3178C6',
-    desc: 'Type-safe codebases for large-scale React applications',
-    level: 85,
-  },
-  {
-    name: 'Django',
-    icon: <SiDjango size={22} />,
-    color: '#44B78B',
-    desc: 'Robust backend APIs, ORM, auth systems, and REST framework',
+    name: 'PHP',
+    icon: <SiPhp size={22} />,
+    color: '#777BB4',
+    desc: 'Server-side scripting for dynamic content generation and database interaction',
     level: 80,
   },
   {
     name: 'Python',
     icon: <FaPython size={22} />,
     color: '#3776AB',
-    desc: 'Scripting, automation, data processing, and backend logic',
-    level: 82,
+    desc: 'General-purpose language used in web development, automation, and data science',
+    level: 78,
   },
   {
-    name: 'Git',
-    icon: <FaGit size={22} />,
-    color: '#F05032',
-    desc: 'Version control, branching strategies, and CI/CD workflows',
-    level: 90,
-  },
-  {
-    name: 'GitHub',
-    icon: <FaGithub size={22} />,
-    color: 'var(--c-text)',
-    desc: 'Open source collaboration, Actions, and project management',
-    level: 90,
-  },
-  {
-    name: 'PostgreSQL',
-    icon: <SiPostgresql size={22} />,
-    color: '#336791',
-    desc: 'Relational schema design, queries, and database optimization',
-    level: 75,
+    name: 'C#',
+    icon: <SiSharp size={22} />,
+    color: '#239120',
+    desc: 'Object-oriented language for desktop apps, websites, and games with .NET',
+    level: 70,
   },
 ];
 
@@ -125,7 +94,7 @@ export default function Skills() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
         >
-          Tech Stack
+          Programming Languages
         </motion.div>
 
         <motion.h2
@@ -135,8 +104,8 @@ export default function Skills() {
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
-          Tools I work with<br />
-          <span className="text-gradient">every day</span>
+          Languages I've<br />
+          <span className="text-gradient">been using</span>
         </motion.h2>
 
         <motion.div

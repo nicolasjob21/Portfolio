@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { FiGithub, FiLinkedin, FiTwitter } from 'react-icons/fi';
+import { FiGithub, FiLinkedin } from 'react-icons/fi';
+import { FaInstagram } from 'react-icons/fa';
 
 export default function Footer() {
   const goTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -10,18 +11,17 @@ export default function Footer() {
         <div className="d-flex flex-column flex-sm-row align-items-center justify-content-between gap-4">
           {/* Left */}
           <div className="d-flex align-items-center gap-4">
-            <span style={{ fontSize: 14, fontWeight: 500, color: 'var(--c-text-2)' }}>YN.</span>
             <span style={{ fontSize: 12, color: 'var(--c-text-4)' }}>
-              © {new Date().getFullYear()} Your Name. All rights reserved.
+              © {new Date().getFullYear()} Nicolas. All rights reserved.
             </span>
           </div>
 
           {/* Socials */}
           <div className="d-flex align-items-center gap-3">
             {[
-              { icon: <FiGithub size={15} />, href: 'https://github.com' },
-              { icon: <FiLinkedin size={15} />, href: 'https://linkedin.com' },
-              { icon: <FiTwitter size={15} />, href: 'https://twitter.com' },
+              { icon: <FiGithub size={15} />, href: 'https://github.com/nicolasjob21' },
+              { icon: <FiLinkedin size={15} />, href: 'https://www.linkedin.com/in/manuel-job-nicolas-069b19347/' },
+              { icon: <FaInstagram size={15} />, href: 'https://www.instagram.com/nclsjobbb/' },
             ].map(({ icon, href }, i) => (
               <motion.a
                 key={i}

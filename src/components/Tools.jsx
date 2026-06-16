@@ -1,107 +1,157 @@
 import { motion } from 'framer-motion';
-import { useScrollReveal } from '../hooks/useScrollReveal';
+import { SiDjango, SiTypescript, SiDocker, SiGit, SiReact, SiVuedotjs, SiTailwindcss, SiMysql } from 'react-icons/si';
 
-const toolGroups = [
+const TOOLS = [
   {
-    category: 'Frontend',
-    tools: [
-      { name: 'React', icon: '⚛️' },
-      { name: 'Next.js', icon: '▲' },
-      { name: 'TypeScript', icon: '🔷' },
-      { name: 'JavaScript', icon: '🟨' },
-      { name: 'HTML5', icon: '🌐' },
-      { name: 'CSS3', icon: '🎨' },
-    ],
+    name: 'React.js',
+    icon: <SiReact size={22} />,
+    color: '#61DAFB',
+    desc: 'Component-driven UIs with hooks, context, and modern React patterns',
+    level: 88,
   },
   {
-    category: 'Styling',
-    tools: [
-      { name: 'Tailwind', icon: '💨' },
-      { name: 'Framer Motion', icon: '🎭' },
-      { name: 'GSAP', icon: '🟢' },
-      { name: 'Sass', icon: '💅' },
-    ],
+    name: 'Vue.js',
+    icon: <SiVuedotjs size={22} />,
+    color: '#4FC08D',
+    desc: 'Progressive JavaScript framework for building reactive user interfaces',
+    level: 75,
   },
   {
-    category: 'Design',
-    tools: [
-      { name: 'Figma', icon: '🖊️' },
-      { name: 'Adobe XD', icon: '🟣' },
-      { name: 'Illustrator', icon: '🦊' },
-      { name: 'Photoshop', icon: '🔵' },
-    ],
+    name: 'TypeScript',
+    icon: <SiTypescript size={22} />,
+    color: '#3178C6',
+    desc: 'Type-safe development for scalable and maintainable codebases',
+    level: 80,
   },
   {
-    category: 'Dev Tools',
-    tools: [
-      { name: 'Git', icon: '🌿' },
-      { name: 'VS Code', icon: '💙' },
-      { name: 'Vite', icon: '⚡' },
-      { name: 'Webpack', icon: '📦' },
-      { name: 'Node.js', icon: '🟩' },
-    ],
+    name: 'Tailwind CSS',
+    icon: <SiTailwindcss size={22} />,
+    color: '#06B6D4',
+    desc: 'Utility-first CSS framework for building custom, responsive designs fast',
+    level: 85,
+  },
+  {
+    name: 'MySQL',
+    icon: <SiMysql size={22} />,
+    color: '#4479A1',
+    desc: 'Relational database management using SQL for data storage and retrieval',
+    level: 82,
+  },
+  {
+    name: 'Django',
+    icon: <SiDjango size={22} />,
+    color: '#44B78B',
+    desc: 'Robust backend APIs, ORM, authentication systems, and REST framework',
+    level: 78,
+  },
+  {
+    name: 'Git',
+    icon: <SiGit size={22} />,
+    color: '#F05032',
+    desc: 'Version control, branching strategies, and collaborative workflows',
+    level: 85,
+  },
+  {
+    name: 'Docker',
+    icon: <SiDocker size={22} />,
+    color: '#2496ED',
+    desc: 'Containerized environments for consistent development and deployment',
+    level: 65,
   },
 ];
 
-export default function Tools() {
-  const { ref, isInView } = useScrollReveal();
+const stagger = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.07, delayChildren: 0.1 } },
+};
+const card = {
+  hidden: { opacity: 0, y: 18, scale: 0.97 },
+  visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
+};
 
+function LevelBar({ level }) {
   return (
-    <section id="tools" className="py-28 px-6 relative">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-px bg-gradient-to-r from-transparent via-[#7c6af7]/30 to-transparent" />
+    <div style={{
+      height: 2,
+      borderRadius: 2,
+      background: 'var(--level-track)',
+      overflow: 'hidden',
+      marginTop: 'auto',
+    }}>
+      <motion.div
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
+        style={{
+          height: '100%',
+          width: `${level}%`,
+          background: 'linear-gradient(90deg, var(--level-fill-from), var(--level-fill-to))',
+          borderRadius: 2,
+          transformOrigin: 'left',
+        }}
+      />
+    </div>
+  );
+}
 
-      <div className="max-w-6xl mx-auto">
-        <div ref={ref}>
-          <motion.span
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : {}}
-            className="text-xs text-[#7c6af7] tracking-widest uppercase font-medium"
-          >
-            Tech Stack
-          </motion.span>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.1 }}
-            className="text-3xl md:text-4xl font-bold text-[#e8e8f0] mt-3 mb-14"
-          >
-            My <span className="text-[#7c6af7]">toolbox</span>
-          </motion.h2>
+export default function Tools() {
+  return (
+    <section id="tools" className="section">
+      <div className="container">
+        <motion.div
+          className="t-label mb-3"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+        >
+          Frameworks &amp; Tools
+        </motion.div>
 
-          <div className="flex flex-col gap-12">
-            {toolGroups.map((group, gi) => (
+        <motion.h2
+          className="t-headline mb-5"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        >
+          Tools I build<br />
+          <span className="text-gradient">with</span>
+        </motion.h2>
+
+        <motion.div
+          className="row g-3"
+          variants={stagger}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+        >
+          {TOOLS.map((tool) => (
+            <div key={tool.name} className="col-6 col-lg-4 col-xl-3">
               <motion.div
-                key={group.category}
-                initial={{ opacity: 0, y: 30 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 0.15 + gi * 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                variants={card}
+                className="glass glass-card skill-card"
+                whileHover={{
+                  y: -6,
+                  transition: { duration: 0.35, ease: [0.23, 1, 0.32, 1] },
+                }}
               >
-                <h3 className="text-[#7878a0] text-xs font-medium uppercase tracking-widest mb-5">
-                  {group.category}
-                </h3>
-                <div className="flex flex-wrap gap-3">
-                  {group.tools.map((tool, ti) => (
-                    <motion.div
-                      key={tool.name}
-                      initial={{ opacity: 0, scale: 0.85 }}
-                      animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                      transition={{ delay: 0.2 + gi * 0.1 + ti * 0.05, duration: 0.4 }}
-                      whileHover={{
-                        scale: 1.06,
-                        borderColor: 'rgba(124,106,247,0.35)',
-                        boxShadow: '0 0 20px rgba(124,106,247,0.12)',
-                      }}
-                      className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#13131a] border border-white/5 cursor-default transition-colors duration-200"
-                    >
-                      <span className="text-lg leading-none">{tool.icon}</span>
-                      <span className="text-[#e8e8f0] text-sm font-medium">{tool.name}</span>
-                    </motion.div>
-                  ))}
+                <div className="skill-icon" style={{ color: tool.color }}>
+                  {tool.icon}
                 </div>
+                <div>
+                  <div style={{ fontSize: 14, fontWeight: 500, color: 'var(--c-text)', marginBottom: 4 }}>
+                    {tool.name}
+                  </div>
+                  <div style={{ fontSize: 12, color: 'var(--c-text-4)', lineHeight: 1.55 }}>
+                    {tool.desc}
+                  </div>
+                </div>
+                <LevelBar level={tool.level} />
               </motion.div>
-            ))}
-          </div>
-        </div>
+            </div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );
