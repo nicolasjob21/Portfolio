@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { SiDjango, SiTypescript, SiDocker, SiGit, SiReact, SiVuedotjs, SiTailwindcss, SiMysql } from 'react-icons/si';
+import { SiDjango, SiTypescript, SiDocker, SiGit, SiReact, SiVuedotjs, SiTailwindcss } from 'react-icons/si';
 
 const TOOLS = [
   {
@@ -29,13 +29,6 @@ const TOOLS = [
     color: '#06B6D4',
     desc: 'Utility-first CSS framework for building custom, responsive designs fast',
     level: 85,
-  },
-  {
-    name: 'MySQL',
-    icon: <SiMysql size={22} />,
-    color: '#4479A1',
-    desc: 'Relational database management using SQL for data storage and retrieval',
-    level: 82,
   },
   {
     name: 'Django',

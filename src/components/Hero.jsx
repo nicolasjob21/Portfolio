@@ -176,21 +176,6 @@ export default function Hero() {
                 </motion.button>
               </motion.div>
 
-              <motion.div
-                variants={item}
-                style={{ display: 'flex', alignItems: 'center', gap: 10, paddingTop: 4 }}
-              >
-                <motion.div
-                  animate={{ y: [0, 5, 0] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-                  style={{ color: 'var(--c-text-4)', lineHeight: 1 }}
-                >
-                  <FiArrowDown size={13} />
-                </motion.div>
-                <span style={{ fontSize: 10, letterSpacing: '2.5px', textTransform: 'uppercase', color: 'var(--c-text-4)' }}>
-                  Scroll to explore
-                </span>
-              </motion.div>
             </motion.div>
           </div>
 
